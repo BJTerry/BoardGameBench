@@ -58,6 +58,41 @@ poetry install
 poetry run python -m bgbench.main --game nim
 ```
 
+### Try Kamea
+
+[Kamea](https://playkamea.netlify.app/guide) is a deterministic 7×7 strategy
+game. Each piece moves according to its tile. At two pieces against three or
+more, both survivors gain eight-direction movement. Models get a fresh board
+and legal moves on every turn. A reply like `a1-d4` moves White to the center.
+
+After installing the project, replay a nine-move win with scripted responses,
+including an illegal move retry and a saved position. This uses the default
+in-memory test database and requires no model key.
+
+```bash
+poetry run python -m pytest -q tests/games/test_kamea_game.py
+```
+
+To use real models, start with an initialized benchmark database and a
+two-player configuration. Use your existing file or save the following as
+`players.json` with your configured LiteLLM model IDs in place of the two
+placeholders. Supply credentials through the environment. Provider charges
+may apply.
+
+```json
+[
+  {"name": "A", "model_config": {"model": "MODEL_ID_A"}},
+  {"name": "B", "model_config": {"model": "MODEL_ID_B"}}
+]
+```
+
+```bash
+poetry run python -m bgbench.main --game kamea --name kamea_trial \
+  --players players.json --parallel-games 1 --max-games-per-pair 2
+```
+
+The game runs locally. It does not send matches to the public Kamea Arena.
+
 ## Implementing New Games
 
 To add a new game, extend the `Game` class:

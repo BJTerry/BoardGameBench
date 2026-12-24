@@ -60,7 +60,7 @@ poetry run python -m bgbench.main --game nim
 
 ### Try Kamea
 
-[Kamea](https://playkamea.netlify.app/guide) is a deterministic 7×7 strategy
+[Kamea](https://retroarcade.ai/kamea/guide) is a deterministic 7×7 strategy
 game. Each piece moves according to its tile. At two pieces against three or
 more, both survivors gain eight-direction movement. Models get a fresh board
 and legal moves on every turn. A reply like `a1-d4` moves White to the center.
